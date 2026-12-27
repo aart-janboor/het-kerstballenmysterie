@@ -27,14 +27,17 @@ function head(o = {}) { // middelpunt 0,0, straal 41
 
 // mens: oorsprong = voeten midden. tall = volwassene.
 function person(x, y, s, o = {}) {
-  const { tall = false, flip = false, top = '#E0736F', bottom = '#7C88A8', skirt = false, shoes = '#A98A72', pat = '', apron = false, hold = null, skin = '#FAD9C0', cls = '' } = o;
+  const { tall = false, flip = false, top = '#E0736F', bottom = '#7C88A8', skirt = false, shoes = '#A98A72', pat = '', kneel = false, apron = false, hold = null, skin = '#FAD9C0', cls = '' } = o;
   const L = tall ? 120 : 66, Tn = tall ? 150 : 98, sh = tall ? 47 : 39, hem = tall ? 52 : 45, lw = tall ? 23 : 19;
-  const tb = -(12 + L) + 6, S = tb - Tn, hy = S - 50, aw = tall ? 24 : 21;
+  const tb = kneel ? -24 : -(12 + L) + 6, S = tb - Tn, hy = S - 50, aw = tall ? 24 : 21;
   const aR = o.aR || [sh + 14, S + (tall ? 112 : 74)], aL = o.aL || [-(sh + 14), S + (tall ? 112 : 74)];
   const soft = `stroke="${LINE}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".5"`;
   let d = `<ellipse cx="0" cy="0" rx="58" ry="7" fill="#56608A" opacity=".13"/>`;
-  d += `<rect x="${-lw - 3}" y="${tb - 8}" width="${lw}" height="${L + 10}" fill="${bottom}" ${ST}/><rect x="3" y="${tb - 8}" width="${lw}" height="${L + 10}" fill="${bottom}" ${ST}/>`;
-  d += `<rect x="-36" y="-18" width="33" height="18" rx="8" fill="${shoes}" ${ST}/><rect x="3" y="-18" width="33" height="18" rx="8" fill="${shoes}" ${ST}/>`;
+  if (kneel) d += `<rect x="-78" y="-22" width="34" height="20" rx="9" fill="${shoes}" ${ST}/><rect x="${-hem - 14}" y="-32" width="${2 * hem + 20}" height="32" rx="15" fill="${bottom}" ${ST}/><path d="M-6 -30v26" stroke="${LINE}" stroke-width="1.5" opacity=".5"/>`;
+  else {
+    d += `<rect x="${-lw - 3}" y="${tb - 8}" width="${lw}" height="${L + 10}" fill="${bottom}" ${ST}/><rect x="3" y="${tb - 8}" width="${lw}" height="${L + 10}" fill="${bottom}" ${ST}/>`;
+    d += `<rect x="-36" y="-18" width="33" height="18" rx="8" fill="${shoes}" ${ST}/><rect x="3" y="-18" width="33" height="18" rx="8" fill="${shoes}" ${ST}/>`;
+  }
   d += `<path d="M${-(sh - 6)} ${S + 20} L${aL[0]} ${aL[1]}" stroke="${top}" stroke-width="${aw}" stroke-linecap="round"/><circle cx="${aL[0]}" cy="${aL[1]}" r="11" fill="${skin}" ${ST}/>`;
   const tEnd = skirt ? tb - 46 : tb, tHem = skirt ? sh + 6 : hem;
   if (skirt) d += `<path d="M${-(sh + 4)} ${tEnd - 4} Q0 ${tEnd + 8} ${sh + 4} ${tEnd - 4} L${hem + 6} ${tb} Q0 ${tb + 14} ${-(hem + 6)} ${tb}Z" fill="${bottom}" ${ST}/><path d="M-22 ${tEnd + 6}l-6 ${tb - tEnd - 6}M0 ${tEnd + 8}v${tb - tEnd}M22 ${tEnd + 6}l6 ${tb - tEnd - 6}" ${soft}/>`;
