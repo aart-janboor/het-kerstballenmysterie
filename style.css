@@ -76,3 +76,21 @@ html,body{margin:0;height:100%;background:#F7E6D6;overflow:hidden;font-family:It
 .wag .tail{animation:wag .16s ease-in-out 8 alternate}
 @keyframes wag{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
 .zzz{animation:bob 1.8s ease-in-out infinite alternate;transform-box:fill-box}
+:root{--coat:#8FB4DC;--hat:#B9A2DB;--scarf:#E0736F;--mit:#F3B27A}
+.wsn{animation:wsn linear infinite}
+@keyframes wsn{to{transform:translate(8px,215px)}}
+.fly{animation:fly 1.7s ease-in-out}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(70px,-26px)}50%{transform:translate(140px,-6px)}75%{transform:translate(210px,-30px)}100%{transform:translate(290px,-14px)}}
+.shoot{animation:shoot 1.1s ease-in}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(-280px,110px);opacity:0}}
+.pend{animation:pend 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes pend{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.cu{opacity:0;transform-box:fill-box;transform-origin:center}
+.cuout{animation:cuout 1.5s ease-in-out}
+@keyframes cuout{0%{transform:scale(.4);opacity:1}15%{transform:scale(2)}35%{transform:scale(1.5)}55%{transform:scale(2)}85%{transform:scale(2);opacity:1}100%{transform:scale(.4);opacity:1}}
+.flame{animation:flick .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{from{transform:scale(1,.82) skewX(-4deg)}to{transform:scale(1.06,1.12) skewX(5deg)}}
+.flare .flame{animation-duration:.14s}
+.steamy{animation:steamy 2.6s ease-in-out infinite;transform-box:fill-box}
+@keyframes steamy{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-22px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wsn,.pend,.flame,.steamy{animation:none}}
