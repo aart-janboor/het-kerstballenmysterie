@@ -218,6 +218,11 @@ SCENES.forEach((s, i) => {
   pg.innerHTML = `<div class="scene"><svg viewBox="0 0 1100 720" role="img" aria-label="${s.alt}">${svg}</svg>${s.html || ''}${s.text ? `<p class="txt ${s.tcls || ''}" style="${s.tstyle || ''}">${s.text}</p>` : ''}${i ? `<span class="pn">${i}</span>` : ''}</div>`;
   book.appendChild(pg); const sc = pg.querySelector('.scene');
   s.init && s.init(sc);
+  if (i === SCENES.length - 1) { // helemaal opnieuw beginnen: alles terug naar het begin
+    const again = document.createElement('button'); again.className = 'restart'; again.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg> Begin opnieuw';
+    again.addEventListener('click', () => { history.replaceState(null, '', location.pathname); location.reload(); });
+    pg.appendChild(again);
+  }
   on(sc, '.mop', el => { again(el, 'wag'); again(el, 'hop'); woof(); });
   on(sc, '.wnd', el => { const n = el.dataset.k === 'night'; again(el.querySelector('.fl2'), n ? 'shoot' : 'fly'); n ? sparkle() : chirp(); });
   on(sc, '.cuckoo', el => { again(el.querySelector('.cu'), 'cuout'); [0, .55].forEach(w => { tone(784, .2, 'sine', .16, w); tone(622, .3, 'sine', .16, w + .2); }); });

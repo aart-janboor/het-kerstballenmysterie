@@ -94,3 +94,6 @@ html,body{margin:0;height:100%;background:#F7E6D6;overflow:hidden;font-family:It
 .steamy{animation:steamy 2.6s ease-in-out infinite;transform-box:fill-box}
 @keyframes steamy{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-22px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.wsn,.pend,.flame,.steamy{animation:none}}
+
+.restart{position:absolute;right:14px;bottom:12px;z-index:5;display:flex;align-items:center;gap:8px;font:inherit;font-family:Itim,system-ui,sans-serif;font-size:20px;color:#39425C;background:rgba(255,255,255,.88);border:2px solid #6A7190;border-radius:26px;padding:9px 18px 9px 14px;cursor:pointer;box-shadow:0 2px 0 rgba(86,96,138,.25)}
+.restart:active{transform:translateY(2px);box-shadow:none}
